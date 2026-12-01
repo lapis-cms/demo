@@ -1,0 +1,13 @@
+/vendor/
+/.env
+/storage/content/*.sqlite*
+/storage/cache/
+/storage/uploads/
+/storage/logs/
+/public/assets/
+/public/uploads
+# Downloaded by `./lapis importmap:install` (like Symfony's assets/vendor)
+/assets/vendor/
+/storage/backups/
+/.tempest/
+/.phpactor.json

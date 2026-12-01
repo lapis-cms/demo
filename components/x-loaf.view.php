@@ -1,0 +1,25 @@
+<?php
+/**
+ * The home page's illustration: a sourdough loaf with its scores, steam above it.
+ * Decoration (aria-hidden); the CSS moves it, and it stays still with prefers-reduced-motion.
+ */
+?>
+<svg class="loaf" viewBox="0 0 420 360" aria-hidden="true" focusable="false">
+    <circle class="sun" cx="210" cy="190" r="160"/>
+    <g class="steam" fill="none" stroke-width="5" stroke-linecap="round">
+        <path pathLength="1" style="--d:0" d="M160 112c-14-18 14-30 0-50s12-30 0-46"/>
+        <path pathLength="1" style="--d:1" d="M210 100c-14-18 14-30 0-50s12-30 0-46"/>
+        <path pathLength="1" style="--d:2" d="M260 112c-14-18 14-30 0-50s12-30 0-46"/>
+    </g>
+    <ellipse class="board" cx="210" cy="300" rx="178" ry="22"/>
+    <path class="crust" d="M48 268c0-88 72-150 162-150s162 62 162 150c0 22-18 34-40 34H88c-22 0-40-12-40-34z"/>
+    <path class="crumb-light" d="M76 262c4-70 62-118 134-118s130 48 134 118" fill="none" stroke-width="5" stroke-linecap="round"/>
+    <g class="score" fill="none" stroke-width="7" stroke-linecap="round">
+        <path pathLength="1" style="--d:0" d="M126 176c22-16 46-22 70-20"/>
+        <path pathLength="1" style="--d:1" d="M170 150c24-12 50-14 76-6"/>
+        <path pathLength="1" style="--d:2" d="M226 156c26-2 50 6 70 22"/>
+    </g>
+    <g class="flour" style="--d:3">
+        <circle cx="140" cy="222" r="3"/><circle cx="182" cy="206" r="2.4"/><circle cx="246" cy="214" r="3"/><circle cx="286" cy="236" r="2.4"/><circle cx="212" cy="238" r="2"/><circle cx="110" cy="248" r="2"/><circle cx="318" cy="252" r="2"/>
+    </g>
+</svg>
