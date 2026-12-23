@@ -8,9 +8,16 @@ use Lapis\Middleware\Cache;
 use Lapis\Middleware\Headers;
 use Tempest\Http\Request;
 
+use function Tempest\env;
+
 return [
     // The site's own security headers.
-    new Headers(['Permissions-Policy' => 'camera=(), microphone=(), geolocation=()']),
+    new Headers([
+        'Permissions-Policy' => 'camera=(), microphone=(), geolocation=()',
+        'Content-Security-Policy' => "default-src 'self'; script-src 'self' 'nonce'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
+        'X-Frame-Options' => 'SAMEORIGIN',
+        'Strict-Transport-Security' => 'production' === env('ENVIRONMENT') ? 'max-age=31536000' : 'max-age=300',
+    ]),
 
     // A closure: a header that shows the demo ran.
     fn (Request $request, Closure $next) => $next($request)->addHeader('X-Demo', 'lapis'),

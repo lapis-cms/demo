@@ -7,9 +7,24 @@
  */
 $perPage = 2;
 $offset = max(0, (int) $cms->query('from', 0));
-$posts = $cms->pages(under: 'journal', type: 'post', limit: $perPage, offset: $offset);
+$posts = $cms->pages(under: 'journal', type: 'post', limit: $perPage + 1, offset: $offset);
 $next = $offset + $perPage;
-$hasMore = $cms->pages(under: 'journal', type: 'post', limit: 1, offset: $next) !== [];
+$hasMore = count($posts) > $perPage;
+$posts = array_slice($posts, 0, $perPage);
+
+// Fetch the public excerpts together. Editors keep the CMS's draft-aware lookup.
+if (!$cms->isEditor()) {
+    $scopes = array_map(static fn ($post) => $post->scope(), $posts);
+    $blocks = \Tempest\Container\get(\Lapis\Content\PageRepository::class)->blocksForScopes($scopes);
+    foreach ($posts as $i => $post) {
+        $cms->cacheTag($post->scope());
+        $values = array_column($blocks[$post->scope()] ?? [], 'value', 'name');
+        $lead = json_decode($values['lead'] ?? 'null', true);
+        $text = is_string($lead) ? trim(html_entity_decode(strip_tags($lead))) : '';
+        $excerpt = mb_strlen($text) > 160 ? rtrim(mb_substr($text, 0, 160)) . '…' : $text;
+        $posts[$i] = $post->with(description: $excerpt ?: $post->description);
+    }
+}
 ?>
 <?php if ($cms->htmx('more')): ?>
 <x-post-card :foreach="$posts as $item" :post="$item" />

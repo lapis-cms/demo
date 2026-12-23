@@ -28,7 +28,7 @@ $__every = \App\Console\DemoReset::minutes();
     <x-seo :title="$__title" />
     <link rel="preload" :href="$cms->asset('fonts/marcellus-latin.woff2')" as="font" type="font/woff2" crossorigin>
     <style>:root{--accent:{{ $__accent }}}</style>
-    <script>document.documentElement.classList.add('js')</script>
+    <script nonce="{{ $cms->nonce() }}">document.documentElement.classList.add('js')</script>
     <x-importmap />
 </head>
 <body :hx-boost="$__boost">
