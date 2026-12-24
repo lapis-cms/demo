@@ -5,11 +5,11 @@
  * GET:   the products as JSON, for anyone (an array becomes JSON).
  * QUERY: filters in the request body (safe and read-only, like GET):
  *   curl -X QUERY https://lapis.test/api/products -H "Content-Type: application/json" \
- *        -d '{"category":"bread","max_price":1800}'
+ *        -d '{"category":"bread","max_price":4.5}'
  * POST:  a new product from another program, with an API key:
  *   curl -X POST https://lapis.test/api/products \
  *        -H "Authorization: Bearer $DEMO_API_KEY" -H "Content-Type: application/json" \
- *        -d '{"name":"Corn bread","category":"bread","price":1490}'
+ *        -d '{"name":"Corn bread","category":"bread","price":3.9}'
  * The key is DEMO_API_KEY in .env (several, comma separated; at least 16 characters).
  * browser: false → calls from a browser need the key too. Invalid data: 422 JSON.
  * CORS: see _middleware.php.
@@ -21,7 +21,7 @@ use Lapis\Routing\Post;
 use Lapis\Routing\Query;
 use Tempest\Http\Request;
 
-$export = static fn (array $p) => ['name' => $p['name'], 'category' => $p['category'], 'price' => (int) $p['price'], 'days' => $p['days'], 'url' => '/products/' . $p['slug']];
+$export = static fn (array $p) => ['name' => $p['name'], 'category' => $p['category'], 'price' => (float) $p['price'], 'days' => $p['days'], 'url' => '/products/' . $p['slug']];
 
 $list = #[Get] fn ($cms) => ['items' => array_map($export, $cms->data('products')->where('active', true)->get())];
 
@@ -34,7 +34,7 @@ $search = #[Query] function ($cms, Request $request) use ($export) {
     }
 
     if (is_numeric($filter['max_price'] ?? null)) {
-        $query = $query->where('price', '<=', (int) $filter['max_price']);
+        $query = $query->where('price', '<=', (float) $filter['max_price']);
     }
 
     if (is_string($filter['q'] ?? null) && trim($filter['q']) !== '') {

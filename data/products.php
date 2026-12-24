@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
+use Lapis\Data\Columns\Decimal;
 use Lapis\Data\Columns\Image;
-use Lapis\Data\Columns\Integer;
 use Lapis\Data\Columns\RichText;
 use Lapis\Data\Columns\Select;
 use Lapis\Data\Columns\Slug;
@@ -19,7 +19,7 @@ return new Table(
         'name' => new Text('Name', required: true, max: 80),
         'slug' => new Slug(label: 'Path', from: 'name'),
         'category' => new Select('Category', ['bread' => 'Bread', 'pastry' => 'Pastries', 'cake' => 'Cakes'], required: true, index: true),
-        'price' => new Integer('Price (Ft)', required: true),
+        'price' => new Decimal('Price (€)', required: true),
         'size' => new Text('Size', help: 'E.g. 1 kg, 1 piece, 6 slices'),
         'days' => new Text('When to get it', default: 'every day', help: 'E.g. Tue, Thu, Sat'),
         'allergens' => new Text('Allergens', help: 'E.g. gluten, milk, egg'),

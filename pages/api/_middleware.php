@@ -12,7 +12,7 @@ use Lapis\Middleware\Cors;
 
 return [
     new Cors(
-        origins: ['https://shop.morzsa.example', 'https://*.morzsa.example'],
+        origins: ['https://shop.crumb.example', 'https://*.crumb.example'],
         methods: ['GET', 'QUERY', 'POST'],
     ),
 ];

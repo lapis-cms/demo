@@ -34,6 +34,5 @@ $products = $query->get();
         <div id="list" data-lapis-fragment>
             <x-product-list :products="$products" :categories="$categories" />
         </div>
-        <p class="note-small">For programs: <a href="/api/products">/api/products</a> (JSON; filter it with QUERY, and a made-up web shop calls it with CORS).</p>
     </section>
 </x-layout>

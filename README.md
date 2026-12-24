@@ -1,4 +1,4 @@
-# Lapis demo: Morzsa Bakery
+# Lapis demo: Crumb Bakery
 
 The site of a **made-up** bakery (every name, address, phone number and review is invented), and the demo of [Lapis CMS](../packages/cms/README.md). It started from the starter site (`../app`, later `composer create-project lapis/app`). It pulls in the `../packages/cms` package (`lapis/cms`) as a path repository.
 
@@ -28,16 +28,16 @@ The resets run from Tempest's scheduler: `demo:reset-if-due` (`app/Console/DemoR
 ## What is where
 
 - `pages/index.php`: the home page: the hero with the `<x-loaf>` illustration, "On the counter today" (from the products table, by the Featured category setting), what we bake and the prices (`<x-repeat>`), about us, how a loaf is made, a review, featured questions, the pre-order form (`forms/preorder.php`).
-- `components/`: `x-layout` (header, menu from the settings, footer), `x-product-list`, `x-post-card`, `x-loaf`, `x-wheat`.
+- `components/`: `x-layout` (header, menu from the settings, footer), `x-product-list`, `x-product-image`, `x-post-card`, `x-loaf`, `x-wheat`.
 - `lapis.config.php`: language (`en`), global settings, page types (page, journal post, campaign page), image sizes, `Bakery` JSON-LD.
-- `assets/`: CSS, fonts (Marcellus, Albert Sans), JS modules with the import map, `images/workshop.svg`.
+- `assets/`: CSS, fonts (Marcellus, Albert Sans), JS modules with the import map, `images/workshop.svg`, a drawing of each product (`images/products/`).
 
 ## The tour: every Lapis feature
 
 The **`/demo`** page goes through every feature of Lapis: where to see it, which file does it, what to try.
 
 - `pages/journal/` (the workshop journal, `post` type, htmx "More posts"), `pages/feed.xml.php` (an RSS route file)
-- `pages/guides/[...path].php` (a catch-all), `pages/_types/landing.php` (a campaign page, e.g. `/christmas-beigli`)
+- `pages/guides/[...path].php` (a catch-all), `pages/_types/landing.php` (a campaign page, e.g. `/christmas-rolls`)
 - `data/products.php` (a data table) → `pages/products/` (filtering, live search with htmx; product pages with a `#[Get]` loader, `#[Cached]`, `#[Paths]`)
 - `data/faq.php` (a schemaless collection, `documents: true`) → `pages/faq.php` (FAQPage JSON-LD)
 - `app/Models/Subscriber.php` + `app/Migrations/` (a Tempest model) → `pages/newsletter.php` (`#[Post]`, `validate()`, `RateLimit`)

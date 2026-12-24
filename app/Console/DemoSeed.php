@@ -18,8 +18,8 @@ use Tempest\Console\ConsoleCommand;
  * Demo content: ./lapis demo:seed
  *
  * Journal posts, guide pages, a campaign page (page records with blocks),
- * products (a data table), FAQ (a document collection), closed days (the
- * opening hours plugin's table) and an editor account. It creates only what
+ * products (a data table), FAQ (a document collection), closed days and
+ * opening hours (the opening hours plugin) and an editor account. It creates only what
  * is missing, so it can run again. Every name and detail is made up.
  *
  * The site's own console command: Tempest's discovery picks it up from app/.
@@ -44,6 +44,7 @@ final readonly class DemoSeed
         $this->products();
         $this->faq();
         $this->closedDays();
+        $this->openingHours();
         $this->editor();
 
         $this->console->success('Done. The tour: /demo');
@@ -116,23 +117,23 @@ final readonly class DemoSeed
 
     private function landing(): void
     {
-        if ($this->pages->findByPath('christmas-beigli') !== null) {
+        if ($this->pages->findByPath('christmas-rolls') !== null) {
             return;
         }
 
         $page = $this->pages->create(
-            'christmas-beigli',
-            'Christmas beigli',
+            'christmas-rolls',
+            'Christmas rolls',
             type: 'landing',
             status: 'published',
-            description: 'Walnut and poppy seed beigli to pre-order, until 23 December.',
+            description: 'Walnut and poppy seed rolls to pre-order, until 23 December.',
         );
         $this->publish($page->scope(), [
-            'headline' => ['text', 'Beigli the way your grandmother baked it'],
+            'headline' => ['text', 'Christmas rolls the way your grandmother baked them'],
             'lead' => ['text', 'Walnut and poppy seed, in a rich buttery dough. To pre-order, until 23 December.'],
             'points' => ['richtext', '<ul><li>generously filled, with a thin dough,</li><li>with local walnuts and poppy seeds,</li><li>in a gift box if you like.</li></ul>'],
         ]);
-        $this->console->writeln('  campaign page: /christmas-beigli');
+        $this->console->writeln('  campaign page: /christmas-rolls');
     }
 
     private function products(): void
@@ -144,24 +145,24 @@ final readonly class DemoSeed
         }
 
         foreach ([
-            ['White sourdough', 'bread', 1890, '1 kg', 'every day', 'gluten', '<p>Our best seller: white bread flour, 36 hours of rising, a crackling crust, an open crumb.</p>'],
+            ['White sourdough', 'bread', 4.9, '1 kg', 'every day', 'gluten', '<p>Our best seller: white bread flour, 36 hours of rising, a crackling crust, an open crumb.</p>'],
             [
                 'Rye loaf',
                 'bread',
-                1650,
+                4.5,
                 '750 g',
                 'Tue, Thu, Sat',
                 'gluten',
-                '<p>Thirty percent rye flour, with caraway. A denser crumb, a strong taste; for cheese and dripping.</p>',
+                '<p>Thirty percent rye flour, with caraway. A denser crumb, a strong taste. For cheese and dripping.</p>',
             ],
-            ['Wholemeal', 'bread', 1790, '900 g', 'Wed, Fri', 'gluten', '<p>Wholemeal wheat flour with sunflower seeds and flax.</p>'],
-            ['Seeded baguette', 'bread', 890, '300 g', 'every day', 'gluten, sesame', '<p>A thin, crisp baguette with sesame and poppy seeds on top.</p>'],
-            ['Butter croissant', 'pastry', 690, '1 piece', 'every day', 'gluten, milk, egg', '<p>Laminated before dawn, with real butter, 27 layers.</p>'],
-            ['Cocoa swirl', 'pastry', 590, '1 piece', 'every day', 'gluten, milk, egg', '<p>Brioche dough with a dark chocolate and cocoa filling.</p>'],
-            ['Curd cheese pocket', 'pastry', 650, '1 piece', 'Tue–Fri', 'gluten, milk, egg', '<p>Puff pastry with lemon-scented curd cheese.</p>'],
-            ['Cheese scones', 'pastry', 1200, '10 pieces', 'every day', 'gluten, milk, egg', '<p>Made with aged cheese, and baked with cheese on top.</p>'],
-            ['Plum cake', 'cake', 790, '1 slice', 'Fri, Sat', 'gluten, milk', '<p>Fresh plums on a sourdough base, with a cinnamon crumble.</p>'],
-            ['Walnut beigli', 'cake', 4900, '1 roll (500 g)', 'in December', 'gluten, milk, egg, walnut', '<p>For Christmas, to pre-order, in a rich buttery dough.</p>'],
+            ['Wholemeal', 'bread', 4.7, '900 g', 'Wed, Fri', 'gluten', '<p>Wholemeal wheat flour with sunflower seeds and flax.</p>'],
+            ['Seeded baguette', 'bread', 2.4, '300 g', 'every day', 'gluten, sesame', '<p>A thin, crisp baguette with sesame and poppy seeds on top.</p>'],
+            ['Butter croissant', 'pastry', 1.9, '1 piece', 'every day', 'gluten, milk, egg', '<p>Laminated before dawn, with real butter, 27 layers.</p>'],
+            ['Cocoa swirl', 'pastry', 1.7, '1 piece', 'every day', 'gluten, milk, egg', '<p>Brioche dough with a dark chocolate and cocoa filling.</p>'],
+            ['Curd cheese pocket', 'pastry', 1.8, '1 piece', 'Tue–Fri', 'gluten, milk, egg', '<p>Puff pastry with lemon-scented curd cheese.</p>'],
+            ['Cheese scones', 'pastry', 3.5, '10 pieces', 'every day', 'gluten, milk, egg', '<p>Made with aged cheese, and baked with cheese on top.</p>'],
+            ['Plum cake', 'cake', 2.9, '1 slice', 'Fri, Sat', 'gluten, milk', '<p>Fresh plums on a sourdough base, with a cinnamon crumble.</p>'],
+            ['Walnut roll', 'cake', 12.9, '1 roll (500 g)', 'in December', 'gluten, milk, egg, walnut', '<p>For Christmas, to pre-order, in a rich buttery dough.</p>'],
         ] as [$name, $category, $price, $size, $days, $allergens, $description]) {
             $table->create(compact('name', 'category', 'price', 'size', 'days', 'allergens', 'description'));
         }
@@ -169,7 +170,7 @@ final readonly class DemoSeed
         $table->create([
             'name' => 'Pumpkin seed bread (draft)',
             'category' => 'bread',
-            'price' => 1850,
+            'price' => 4.8,
             'active' => false,
             'description' => '<p>This one does not show: its "Shown" switch is off.</p>',
         ]);
@@ -223,6 +224,27 @@ final readonly class DemoSeed
         $this->console->writeln('  closed days');
     }
 
+    /** The plugin's block on /opening-hours: the same hours as the short text in Settings. */
+    private function openingHours(): void
+    {
+        if ($this->blocks->value(BlockRepository::GLOBAL, 'opening_hours') !== null) {
+            return;
+        }
+
+        $this->publish(BlockRepository::GLOBAL, [
+            'opening_hours' => [
+                'hours',
+                [
+                    ['days' => 'Monday', 'closed' => true],
+                    ['days' => 'Tuesday–Friday', 'open' => '07:00', 'close' => '18:00'],
+                    ['days' => 'Saturday', 'open' => '07:00', 'close' => '13:00'],
+                    ['days' => 'Sunday', 'closed' => true],
+                ],
+            ],
+        ]);
+        $this->console->writeln('  opening hours');
+    }
+
     /** An account with the editor role: it edits the content, not the settings or the users. */
     private function editor(): void
     {
@@ -230,7 +252,7 @@ final readonly class DemoSeed
             return;
         }
 
-        $this->auth->createUser('editor@example.com', 'editor-demo-123', 'Panni from the counter', Role::Editor);
+        $this->auth->createUser('editor@example.com', 'editor-demo-123', 'Rosie from the counter', Role::Editor);
         $this->console->writeln('  editor: editor@example.com / editor-demo-123');
     }
 

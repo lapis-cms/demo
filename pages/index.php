@@ -17,7 +17,7 @@ $faq = array_values(array_filter($cms->data('faq')->get(), static fn (array $ite
 $offer = [
     ['color' => '#e9c9a0', 'title' => 'Sourdough bread', 'text' => 'Thirty-six hours of rising, a long bake, a crackling crust. White, rye, wholemeal.'],
     ['color' => '#f1d7b5', 'title' => 'Butter pastries', 'text' => 'Croissants, cocoa swirls, cheese scones: laminated before dawn, with real butter.'],
-    ['color' => '#d9c2d6', 'title' => 'Seasonal cakes', 'text' => 'Whatever looks good at the market: apricot tart in summer, plum cake in autumn, beigli in winter.'],
+    ['color' => '#d9c2d6', 'title' => 'Seasonal cakes', 'text' => 'Whatever looks good at the market: apricot tart in summer, plum cake in autumn, walnut rolls in winter.'],
     ['color' => '#c9d7b8', 'title' => 'Coffee and breakfast', 'text' => 'Coffee roasted down the street, bread with butter and jam, a few tables by the window.'],
 ];
 
@@ -36,10 +36,10 @@ $steps = [
 ];
 
 $prices = [
-    ['title' => 'White sourdough, 1 kg', 'note' => 'every day', 'amount' => '1,890 Ft'],
-    ['title' => 'Rye loaf, 750 g', 'note' => 'Tue, Thu, Sat', 'amount' => '1,650 Ft'],
-    ['title' => 'Butter croissant', 'note' => 'every day', 'amount' => '690 Ft'],
-    ['title' => 'Cocoa swirl', 'note' => 'every day', 'amount' => '590 Ft'],
+    ['title' => 'White sourdough, 1 kg', 'note' => 'every day', 'amount' => '€4.90'],
+    ['title' => 'Rye loaf, 750 g', 'note' => 'Tue, Thu, Sat', 'amount' => '€4.50'],
+    ['title' => 'Butter croissant', 'note' => 'every day', 'amount' => '€1.90'],
+    ['title' => 'Cocoa swirl', 'note' => 'every day', 'amount' => '€1.70'],
 ];
 ?>
 <x-layout>
@@ -78,12 +78,12 @@ $prices = [
 
     <section id="about" class="about">
         <div class="wrap">
-            <x-block name="portrait" type="image" class="portrait rv" size="440x528" :src="$cms->asset('images/workshop.svg')" alt="The workshop of Morzsa Bakery" />
+            <x-block name="portrait" type="image" class="portrait rv" size="440x528" :src="$cms->asset('images/workshop.svg')" alt="The workshop of Crumb Bakery" />
             <div>
                 <x-block name="about_title" tag="h2">Two bakers, one oven</x-block>
                 <x-block name="about_text" type="richtext">
-                    <p>Bori and Ádám started in a small workshop where the oven took up more room than the counter. We still work the same way: few ingredients, a lot of time.</p>
-                    <p>The flour comes from two Hungarian mills, the butter from a family dairy. What bread is left in the evening goes to the food-rescue point next door.</p>
+                    <p>Nora and Adam started in a small workshop where the oven took up more room than the counter. We still work the same way: few ingredients, a lot of time.</p>
+                    <p>The flour comes from two local mills, the butter from a family dairy. What bread is left in the evening goes to the food-rescue point next door.</p>
                 </x-block>
                 <dl>
                     <div><x-block name="about_dt_1" tag="dt">Flour</x-block><x-block name="about_dd_1" tag="dd">From two local mills</x-block></div>
@@ -108,19 +108,19 @@ $prices = [
     <section class="voice">
         <figure class="wrap">
             <x-block name="quote" tag="blockquote">“We get up earlier on Saturdays for the rye loaf. By the time we are home, half of it is gone.”</x-block>
-            <x-block name="quote_author" tag="figcaption">Kata, from the next street (a made-up review)</x-block>
+            <x-block name="quote_author" tag="figcaption">Clara, from the next street (a made-up review)</x-block>
         </figure>
     </section>
 
     <section id="prices" class="wrap split">
         <div>
             <x-block name="prices_title" tag="h2">Prices</x-block>
-            <x-block name="prices_text" tag="p">Pay by card or cash. Bring back your bread bag and get 100 Ft back.</x-block>
+            <x-block name="prices_text" tag="p">Pay by card or cash. Bring back your bread bag and get 20 cents back.</x-block>
         </div>
         <x-repeat name="prices" tag="ul" class="prices" item-tag="li" :items="$prices">
             <x-block name="title" tag="h3">New item</x-block>
             <x-block name="note" tag="span">every day</x-block>
-            <x-block name="amount" tag="strong">0 Ft</x-block>
+            <x-block name="amount" tag="strong">€0.00</x-block>
         </x-repeat>
     </section>
 

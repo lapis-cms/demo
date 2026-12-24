@@ -12,7 +12,7 @@ $products = $cms->data('products')->where('active', true)->where('category', 'br
                 <tr :foreach="$products as $product">
                     <th scope="row"><a :href="'/products/' . $product['slug']">{{ $product['name'] }}</a></th>
                     <td>{{ $product['size'] }}</td>
-                    <td>{{ number_format((int) round($product['price'] * 0.8), 0, '.', ',') }} Ft</td>
+                    <td>€{{ number_format((float) $product['price'] * 0.8, 2) }}</td>
                 </tr>
             </tbody>
         </table>

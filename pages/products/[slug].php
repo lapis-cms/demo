@@ -42,16 +42,20 @@ $paths = #[Paths] fn ($cms) => array_map(
 <x-layout>
     <article class="wrap page product-page">
         <a class="back" href="/products">← All products</a>
-        <p class="meta">{{ $category }} · {{ $product['size'] }} · {{ $product['days'] }}</p>
-        <h1>{{ $product['name'] }}</h1>
-        <p class="price big">{{ number_format((int) $product['price'], 0, '.', ',') }} Ft</p>
-        <?php if ($product['image'] && ($image = $cms->imageVariant($product['image'], 'card'))): ?>
-        <img class="product-image" src="<?= htmlspecialchars($image['src']) ?>" srcset="<?= htmlspecialchars((string) $image['srcset']) ?>" width="<?= $image['width'] ?>" height="<?= $image['height'] ?>" alt="" loading="lazy">
-        <?php endif; ?>
-        <div class="prose">{!! $product['description'] !!}</div>
-        <p :if="$product['allergens']" class="note-small"><strong>Allergens:</strong> {{ $product['allergens'] }}</p>
-        <x-block name="product_note" tag="p" class="note-small" global>Everything is made in the same workshop, so it may contain traces of nuts and sesame.</x-block>
-        <p><a class="btn" href="/#preorder">Pre-order it</a></p>
+        <div class="product-main">
+            <div>
+                <p class="meta">{{ $category }} · {{ $product['size'] }} · {{ $product['days'] }}</p>
+                <h1>{{ $product['name'] }}</h1>
+                <p class="price big">€{{ number_format((float) $product['price'], 2) }}</p>
+            </div>
+            <x-product-image :product="$product" />
+            <div>
+                <div class="prose">{!! $product['description'] !!}</div>
+                <p :if="$product['allergens']" class="note-small"><strong>Allergens:</strong> {{ $product['allergens'] }}</p>
+                <x-block name="product_note" tag="p" class="note-small" global>Everything is made in the same workshop, so it may contain traces of nuts and sesame.</x-block>
+                <p><a class="btn" href="/#preorder">Pre-order it</a></p>
+            </div>
+        </div>
         <aside :if="$related !== []" class="children">
             <h2>From the same category</h2>
             <ul><li :foreach="$related as $other"><a :href="'/products/' . $other['slug']">{{ $other['name'] }}</a></li></ul>

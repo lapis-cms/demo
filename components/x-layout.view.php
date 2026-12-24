@@ -66,7 +66,7 @@ $__every = \App\Console\DemoReset::minutes();
         </nav>
         <p class="fine">
             <x-block name="footer_note" global>A made-up bakery: the demo site of Lapis CMS.</x-block>
-            <span :if="$__reset !== null">Everything here resets every {{ $__every % 60 === 0 ? ($__every === 60 ? 'hour' : ($__every / 60) . ' hours') : $__every . ' minutes' }}; the next reset is at {{ $__reset }}.</span>
+            <span :if="$__reset !== null">Everything here resets every {{ $__every % 60 === 0 ? ($__every === 60 ? 'hour' : ($__every / 60) . ' hours') : $__every . ' minutes' }}. The next reset is at {{ $__reset }}.</span>
             <x-block name="privacy_link" type="link" href="/privacy" global>Privacy notice</x-block>
         </p>
     </div>

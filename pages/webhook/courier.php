@@ -6,7 +6,7 @@
  * In return the signature must be checked: an HMAC-SHA256 of the raw body with
  * DEMO_WEBHOOK_SECRET from .env, in the X-Signature header.
  *
- *   body='{"event":"delivered","order":"M-1042"}'
+ *   body='{"event":"delivered","order":"C-1042"}'
  *   sig=$(printf '%s' "$body" | openssl dgst -sha256 -hmac "$DEMO_WEBHOOK_SECRET" | cut -d' ' -f2)
  *   curl -X POST https://lapis.test/webhook/courier -H "X-Signature: $sig" -d "$body"
  */

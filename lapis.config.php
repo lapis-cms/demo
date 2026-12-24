@@ -18,7 +18,7 @@ use Lapis\Settings\Fields\Toggle;
 use Lapis\Settings\Fields\Url;
 
 /*
- * Morzsa Bakery: a made-up bakery, the demo site of Lapis.
+ * Crumb Bakery: a made-up bakery, the demo site of Lapis.
  * Every name, address and phone number is made up.
  */
 return new LapisConfig(
@@ -26,11 +26,11 @@ return new LapisConfig(
 
     // Global settings (Tempest-config style), toolbar → Settings. In templates: {{ $site->phone }}
     settings: [
-        'site_name' => new Text('Site name', default: 'Morzsa Bakery', help: 'Browser tab, search engines, footer.'),
-        'logo' => new Text('Logo text', default: 'Morzsa'),
+        'site_name' => new Text('Site name', default: 'Crumb Bakery', help: 'Browser tab, search engines, footer.'),
+        'logo' => new Text('Logo text', default: 'Crumb'),
         'site_description' => new Textarea(
             'Default description',
-            default: 'Sourdough bread, butter pastries and seasonal cakes, baked fresh every morning in Budapest.',
+            default: 'Sourdough bread, butter pastries and seasonal cakes, baked fresh every morning.',
             help: 'For search engines and sharing, when a page has none of its own.',
         ),
         'og_image' => new Image('Sharing image'),
@@ -43,9 +43,9 @@ return new LapisConfig(
             ['label' => 'Opening hours', 'url' => '/opening-hours'],
         ]),
 
-        'phone' => new Text('Phone', default: '+36 1 555 0123', group: 'Contact details'),
-        'email' => new Email('E-mail', default: 'hello@morzsa.example', help: 'Pre-orders arrive here too.', group: 'Contact details'),
-        'address' => new Text('Address', default: '3 Sourdough Lane, 1077 Budapest', group: 'Contact details'),
+        'phone' => new Text('Phone', default: '555 0123', group: 'Contact details'),
+        'email' => new Email('E-mail', default: 'hello@crumb.example', help: 'Pre-orders arrive here too.', group: 'Contact details'),
+        'address' => new Text('Address', default: '3 Sourdough Lane, Old Town', group: 'Contact details'),
         'hours' => new Text('Opening hours, short', default: 'Tue–Fri 7–18, Sat 7–13', group: 'Contact details'),
 
         'accent' => new Color('Accent color', default: '#9a4a1c', help: 'Buttons, links, focus.', group: 'Appearance'),

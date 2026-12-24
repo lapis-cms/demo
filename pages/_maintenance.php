@@ -9,7 +9,7 @@ $message = htmlspecialchars($state['message'] ?? 'A few minutes, and we are open
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maintenance – Morzsa Bakery</title>
+<title>Maintenance – Crumb Bakery</title>
 <style>
     body {
         margin: 0;

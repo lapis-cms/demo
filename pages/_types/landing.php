@@ -1,7 +1,7 @@
 <?php
 /**
  * Campaign page: the template of every "landing" page, at any path
- * (e.g. /christmas-beigli). A new campaign: Pages → New page, type: Campaign page.
+ * (e.g. /christmas-rolls). A new campaign: Pages → New page, type: Campaign page.
  * One goal: a pre-order.
  */
 ?>
