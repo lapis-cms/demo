@@ -8,6 +8,7 @@ use FilesystemIterator;
 use Lapis\Paths;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
+use RuntimeException;
 use SplFileInfo;
 use Tempest\Console\Console;
 use Tempest\Console\ConsoleCommand;
@@ -21,13 +22,13 @@ use function Tempest\env;
  * The public demo starts over every DEMO_RESET_MINUTES (default 60; 0 = never):
  * its database and uploads go back to a clean snapshot, everyone is signed out.
  *
- *   ./lapis demo:snapshot     once, after ./lapis demo:seed: saves the clean state
+ *   ./lapis demo:snapshot     saves the clean state (./lapis demo:seed does it the first time)
  *   ./lapis demo:reset        starts over now
  *   cron: ./lapis schedule:run  checks every quarter hour whether a reset is due
  */
 final readonly class DemoReset
 {
-    public const string SNAPSHOT = 'demo-clean';
+    public const string SNAPSHOT = 'crumb-clean';
 
     public function __construct(
         private Console $console,
@@ -46,27 +47,43 @@ final readonly class DemoReset
     #[ConsoleCommand(name: 'demo:reset', description: 'Puts the demo back to its clean snapshot (content, uploads, sessions)')]
     public function reset(): ExitCode
     {
-        if (! is_file($this->paths->storage('backups', self::SNAPSHOT . '.tar.gz'))) {
+        if (! $this->hasSnapshot()) {
             $this->console->error('No clean snapshot yet: run ./lapis demo:seed, then ./lapis demo:snapshot.');
 
             return ExitCode::INVALID;
         }
 
-        // Uploads first: the restore copies the snapshot's files back, visitors' uploads go.
-        self::emptyDirectory($this->paths->uploads());
-
-        $exit = $this->console->call('backup:restore ' . self::SNAPSHOT . ' --force');
-
-        if ($exit !== ExitCode::SUCCESS && $exit !== 0) {
+        try {
+            $this->restore(self::SNAPSHOT);
+        } catch (RuntimeException) {
             return ExitCode::ERROR;
         }
 
-        // Everyone signed in is signed out (the accounts are public on /demo).
-        self::emptyDirectory($this->paths->cache('tempest') . '/sessions');
         $this->stamp();
         $this->console->success('The demo starts over. Next reset: ' . (self::next() ?? 'never'));
 
         return ExitCode::SUCCESS;
+    }
+
+    public function hasSnapshot(): bool
+    {
+        return is_file($this->paths->storage('backups', self::SNAPSHOT . '.tar.gz'));
+    }
+
+    /** @throws RuntimeException when the snapshot cannot be restored */
+    public function restore(string $snapshot): void
+    {
+        // Uploads first: the restore copies the snapshot's files back, visitors' uploads go.
+        self::emptyDirectory($this->paths->uploads());
+
+        $exit = $this->console->call("backup:restore {$snapshot} --force");
+
+        if ($exit !== ExitCode::SUCCESS && $exit !== 0) {
+            throw new RuntimeException("Could not restore the snapshot: {$snapshot}");
+        }
+
+        // Everyone signed in is signed out (the accounts are public on /demo).
+        self::emptyDirectory($this->paths->cache('tempest') . '/sessions');
     }
 
     /** Called by ./lapis schedule:run; resets once the interval has passed. */

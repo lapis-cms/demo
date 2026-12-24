@@ -18,12 +18,12 @@ Sign in at `/_lapis/login` (the admin account made with `setup` or `user:create`
 On `https://demo.lapis-cms.dev` the accounts are public, so the site starts over every `DEMO_RESET_MINUTES` (default 60, `0` switches it off; it is `0` in the local `.env`). A reset brings back the content and uploads of a clean snapshot and signs everyone out; the footer says when the next one comes.
 
 ```bash
-./lapis demo:seed            # after the deploy: the demo content
-./lapis demo:snapshot        # saves it as the clean state (storage/backups/demo-clean.tar.gz)
+./lapis demo:seed            # after the deploy: the demo content, and the first clean snapshot
+./lapis demo:snapshot        # saves the current content as the clean state (storage/backups/crumb-clean.tar.gz)
 ./lapis demo:reset           # starts over now
 ```
 
-The resets run from Tempest's scheduler: `demo:reset-if-due` (`app/Console/DemoReset.php`) is checked every quarter hour. On fortrabbit, add a cron job that runs `php lapis schedule:run` every minute, and set `DEMO_RESET_MINUTES=60` in the environment. Take a new snapshot whenever the demo content changes on purpose.
+The resets run from Tempest's scheduler: `demo:reset-if-due` (`app/Console/DemoReset.php`) is checked every quarter hour. On fortrabbit, add a cron job that runs `php lapis schedule:run` every minute, and set `DEMO_RESET_MINUTES=60` in the environment. With its `replace` deployment strategy, also add `/storage` to the exclude patterns: without it every deploy deletes the database, the uploads and the accounts. Take a new snapshot whenever the demo content changes on purpose, and after making an admin account: a reset brings back the accounts of the snapshot too.
 
 ## What is where
 

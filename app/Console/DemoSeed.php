@@ -13,6 +13,7 @@ use Lapis\Data\Records;
 use Lapis\Database\Db;
 use Tempest\Console\Console;
 use Tempest\Console\ConsoleCommand;
+use Tempest\Console\ExitCode;
 
 /**
  * Demo content: ./lapis demo:seed
@@ -20,7 +21,8 @@ use Tempest\Console\ConsoleCommand;
  * Journal posts, guide pages, a campaign page (page records with blocks),
  * products (a data table), FAQ (a document collection), closed days and
  * opening hours (the opening hours plugin) and an editor account. It creates only what
- * is missing, so it can run again. Every name and detail is made up.
+ * is missing, so it can run again. Where the demo resets (DemoReset), the first run
+ * also saves the clean state. Every name and detail is made up.
  *
  * The site's own console command: Tempest's discovery picks it up from app/.
  */
@@ -33,11 +35,14 @@ final readonly class DemoSeed
         private DataRegistry $tables,
         private Db $db,
         private Auth $auth,
+        private OldContent $old,
+        private DemoReset $reset,
     ) {}
 
     #[ConsoleCommand(name: 'demo:seed', description: 'Demo content for the demo site (can run again)')]
-    public function __invoke(): void
+    public function __invoke(): ExitCode
     {
+        $this->old->convert();
         $this->posts();
         $this->guides();
         $this->landing();
@@ -47,7 +52,14 @@ final readonly class DemoSeed
         $this->openingHours();
         $this->editor();
 
+        // Where the demo starts over, it needs a clean state to go back to.
+        if (DemoReset::minutes() > 0 && ! $this->reset->hasSnapshot() && $this->reset->snapshot() !== ExitCode::SUCCESS) {
+            return ExitCode::ERROR;
+        }
+
         $this->console->success('Done. The tour: /demo');
+
+        return ExitCode::SUCCESS;
     }
 
     private function posts(): void
