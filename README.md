@@ -23,7 +23,7 @@ On `https://demo.lapis-cms.dev` the accounts are public, so the site starts over
 ./lapis demo:reset           # starts over now
 ```
 
-The resets run from Tempest's scheduler: `demo:reset-if-due` (`app/Console/DemoReset.php`) is checked every quarter hour. On fortrabbit, add a cron job that runs `php lapis schedule:run` every minute, and set `DEMO_RESET_MINUTES=60` in the environment. With its `replace` deployment strategy, also add `/storage` to the exclude patterns: without it every deploy deletes the database, the uploads and the accounts. Take a new snapshot whenever the demo content changes on purpose, and after making an admin account: a reset brings back the accounts of the snapshot too.
+The resets run from Tempest's scheduler: `demo:reset-if-due` (`app/Console/DemoReset.php`) is checked every quarter hour. On fortrabbit, add a cron job that runs `php lapis schedule:run` every minute, and set `DEMO_RESET_MINUTES=60` in the environment. With its `replace` deployment strategy, also add `/storage/content`, `/storage/uploads`, `/storage/backups` and `/storage/logs` to the exclude patterns: without them every deploy deletes the database, the uploads and the accounts. Leave out `/storage/cache`, so each deploy starts with an empty cache. Take a new snapshot whenever the demo content changes on purpose, and after making an admin account: a reset brings back the accounts of the snapshot too.
 
 ## What is where
 
