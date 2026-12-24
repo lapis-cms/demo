@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "aa9007e429595474854cd5498b0df86f",
+    "content-hash": "7eec5c93450d27946ad09d001fde0be4",
     "packages": [
         {
             "name": "composer/semver",
@@ -1261,16 +1261,16 @@
         },
         {
             "name": "lapis/cms",
-            "version": "v1.3.4",
+            "version": "v1.3.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/lapis-cms/cms.git",
-                "reference": "5fd8f8a379fd00a73f22ba535b94dee3398b0bdf"
+                "reference": "128a152f73178ea6b25ca2d47ad39f6fe0720a75"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lapis-cms/cms/zipball/5fd8f8a379fd00a73f22ba535b94dee3398b0bdf",
-                "reference": "5fd8f8a379fd00a73f22ba535b94dee3398b0bdf",
+                "url": "https://api.github.com/repos/lapis-cms/cms/zipball/128a152f73178ea6b25ca2d47ad39f6fe0720a75",
+                "reference": "128a152f73178ea6b25ca2d47ad39f6fe0720a75",
                 "shasum": ""
             },
             "require": {
@@ -1334,8 +1334,8 @@
                 "issues": "https://github.com/lapis-cms/cms/issues",
                 "source": "https://github.com/lapis-cms/cms"
             },
-            "time": "2026-12-24T11:30:32+00:00",
-            "published-time": "2026-12-24T11:46:33+00:00"
+            "time": "2026-12-24T13:59:03+00:00",
+            "published-time": "2026-12-24T14:15:01+00:00"
         },
         {
             "name": "lapis/opening-hours",
