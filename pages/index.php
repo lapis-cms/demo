@@ -47,7 +47,7 @@ $prices = [
         <div class="hero">
             <x-block name="hero_kicker" tag="p" class="kicker">A bakery on Sourdough Lane, since 2019</x-block>
             <x-block name="hero_title" tag="h1">Bread that had time to grow</x-block>
-            <x-block name="hero_lead" tag="p" class="lead">Sourdough bread, butter pastries and seasonal cakes, fresh every morning. Reserve ahead, and it waits for you, wrapped, when you come in.</x-block>
+            <x-block name="hero_lead" tag="p" class="lead">Sourdough bread, butter pastries and seasonal cakes, fresh every morning. Order ahead and we’ll have your order wrapped and ready for pickup.</x-block>
             <div class="acts">
                 <x-block name="hero_cta" type="link" class="btn" href="#preorder">Pre-order</x-block>
                 <x-block name="hero_more" type="link" class="more" href="/products">Everything we bake →</x-block>
@@ -67,7 +67,7 @@ $prices = [
     <section id="offer" class="wrap split">
         <div>
             <x-block name="offer_title" tag="h2">What we bake</x-block>
-            <x-block name="offer_text" tag="p">Not many things, but every day. When something is gone, it is gone for the day.</x-block>
+            <x-block name="offer_text" tag="p">We bake a small batch each morning. If we sell out, the next batch is ready tomorrow.</x-block>
         </div>
         <x-repeat name="offer" tag="ul" class="offer rv" item-tag="li" :items="$offer" :item-attributes="$offerAttributes">
             <span class="pill"></span>
@@ -137,7 +137,7 @@ $prices = [
         <div class="wrap">
             <div>
                 <x-block name="order_title" tag="h2">Reserve ahead</x-block>
-                <x-block name="order_text" tag="p">Tell us what you would like and for when. We confirm it, and your order waits behind the counter with your name on it.</x-block>
+                <x-block name="order_text" tag="p">Try a pre-order with a made-up name and phone number. This demo saves the form, but no bakery will prepare an order.</x-block>
                 <address>
                     <span :if="$site->phone">{{ $site->phone }}</span>
                     <span :if="$site->email"><a :href="'mailto:' . $site->email">{{ $site->email }}</a></span>

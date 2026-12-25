@@ -41,10 +41,10 @@ $subscribe = #[Post, Middleware(new RateLimit(5, 600, methods: ['POST'], name: '
 <x-layout title="Newsletter">
     <section class="wrap page narrow">
         <x-block name="title" tag="h1">The weekly bread letter</x-block>
-        <x-block name="lead" tag="p" class="lead">A short e-mail every Thursday: what is baking at the weekend, and when the next tasting is. Unsubscribe any time.</x-block>
+        <x-block name="lead" tag="p" class="lead">Try signing up for the bakery newsletter. Use a made-up name and email address on this public demo.</x-block>
         <p :if="$count > 1" class="meta">{{ $count }} subscribers so far</p>
         <?php if ($thanks): ?>
-        <div class="card done-inline"><p class="big">Thank you!</p><p>The next letter goes to you too.</p></div>
+        <div class="card done-inline"><p class="big">Thank you!</p><p>The demo saved your signup.</p></div>
         <?php else: ?>
         <form method="post" class="card">
             <?php if (isset($errors)): ?><p class="form-error" role="alert">{{ $error }}</p><?php endif; ?>

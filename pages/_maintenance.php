@@ -4,7 +4,7 @@
  * Editors still see the site. $state['message'] is the text of --message.
  * Not a Tempest view: plain PHP, because maintenance relies on as little as possible.
  */
-$message = htmlspecialchars($state['message'] ?? 'A few minutes, and we are open again.', ENT_QUOTES);
+$message = htmlspecialchars($state['message'] ?? 'Please try again in a few minutes.', ENT_QUOTES);
 ?><!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -28,5 +28,5 @@ $message = htmlspecialchars($state['message'] ?? 'A few minutes, and we are open
         }
     }
 </style>
-<h1>We are heating the oven</h1>
+<h1>The site is down for maintenance</h1>
 <p><?= $message ?></p>

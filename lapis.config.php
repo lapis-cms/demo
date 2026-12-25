@@ -26,12 +26,12 @@ return new LapisConfig(
 
     // Global settings (Tempest-config style), toolbar → Settings. In templates: {{ $site->phone }}
     settings: [
-        'site_name' => new Text('Site name', default: 'Crumb Bakery', help: 'Browser tab, search engines, footer.'),
+        'site_name' => new Text('Site name', default: 'Crumb Bakery', help: 'This name appears in browser tabs, search results and the footer.'),
         'logo' => new Text('Logo text', default: 'Crumb'),
         'site_description' => new Textarea(
             'Default description',
             default: 'Sourdough bread, butter pastries and seasonal cakes, baked fresh every morning.',
-            help: 'For search engines and sharing, when a page has none of its own.',
+            help: 'Search engines and social networks can use this text when a page has no description.',
         ),
         'og_image' => new Image('Sharing image'),
 

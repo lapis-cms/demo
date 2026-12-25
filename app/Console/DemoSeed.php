@@ -113,7 +113,7 @@ final readonly class DemoSeed
                 'Feeding a starter at home',
                 '<p>One part starter, one part flour, one part water, once a day. If you bake rarely, one feed a week in the fridge is enough.</p>',
             ],
-            ['guides/storing/freezing-bread', 'How to freeze bread', '<p>Sliced and wrapped airtight. Put the slices straight into the toaster, no thawing needed.</p>'],
+            ['guides/storing/freezing-bread', 'How to freeze bread', '<p>Slice the bread and seal the slices in an airtight bag before freezing. Toast the slices straight from the freezer.</p>'],
         ];
 
         foreach ($articles as [$path, $title, $body]) {
@@ -169,7 +169,7 @@ final readonly class DemoSeed
             ],
             ['Wholemeal', 'bread', 4.7, '900 g', 'Wed, Fri', 'gluten', '<p>Wholemeal wheat flour with sunflower seeds and flax.</p>'],
             ['Seeded baguette', 'bread', 2.4, '300 g', 'every day', 'gluten, sesame', '<p>A thin, crisp baguette with sesame and poppy seeds on top.</p>'],
-            ['Butter croissant', 'pastry', 1.9, '1 piece', 'every day', 'gluten, milk, egg', '<p>Laminated before dawn, with real butter, 27 layers.</p>'],
+            ['Butter croissant', 'pastry', 1.9, '1 piece', 'every day', 'gluten, milk, egg', '<p>Before dawn, we fold butter into the dough to make 27 layers.</p>'],
             ['Cocoa swirl', 'pastry', 1.7, '1 piece', 'every day', 'gluten, milk, egg', '<p>Brioche dough with a dark chocolate and cocoa filling.</p>'],
             ['Curd cheese pocket', 'pastry', 1.8, '1 piece', 'Tue–Fri', 'gluten, milk, egg', '<p>Puff pastry with lemon-scented curd cheese.</p>'],
             ['Cheese scones', 'pastry', 3.5, '10 pieces', 'every day', 'gluten, milk, egg', '<p>Made with aged cheese, and baked with cheese on top.</p>'],
@@ -198,14 +198,14 @@ final readonly class DemoSeed
         }
 
         foreach ([
-            ['How early do I have to pre-order?', 'By 4 pm the day before. For the weekend, tell us on Thursday: on Saturdays everything goes fast.', 'ordering', true],
+            ['How early do I have to pre-order?', 'Order by 4 pm the day before pickup. For weekend orders, contact us on Thursday.', 'ordering', true],
             [
                 'How long does my order wait?',
                 'Until closing. If you cannot make it, call us and we keep it for the next day (it will not be that day\'s bread, of course).',
                 'ordering',
                 false,
             ],
-            ['Do you have gluten-free bread?', 'No: we work with wheat flour in the same workshop, so we could not bake it safely.', 'products', true],
+            ['Do you have gluten-free bread?', 'No. We use wheat flour throughout the bakery, so we cannot safely make gluten-free bread.', 'products', true],
             ['How long does sourdough bread stay fresh?', 'Three or four days in a cloth bag. After that it is good toasted, or freeze it in slices.', 'products', true],
             ['Can I pay by card?', 'Yes, by card, by phone and in cash.', 'other', false],
         ] as [$question, $answer, $topic, $featured]) {

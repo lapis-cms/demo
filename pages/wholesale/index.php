@@ -5,7 +5,7 @@ $products = $cms->data('products')->where('active', true)->where('category', 'br
 <x-layout title="Partner area">
     <section class="wrap page">
         <x-block name="title" tag="h1">Wholesale price list</x-block>
-        <x-block name="lead" tag="p" class="lead">For cafés and shops, from 10 pieces, ordered the day before. 20% off the shop price.</x-block>
+        <x-block name="lead" tag="p" class="lead">Cafés and shops get 20% off retail prices when they order at least 10 items a day in advance.</x-block>
         <table class="wholesale">
             <thead><tr><th scope="col">Product</th><th scope="col">Size</th><th scope="col">Wholesale price</th></tr></thead>
             <tbody>

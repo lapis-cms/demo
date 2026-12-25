@@ -8,8 +8,8 @@
         <a class="back" href="/">← Back to the home page</a>
         <x-block name="title" tag="h1">Privacy notice</x-block>
         <x-block name="body" type="richtext" class="prose">
-            <p>This is the demo site of a made-up bakery. A real site would say here who handles the data, for what, for how long, and how to ask for it to be deleted.</p>
-            <p>Pre-orders are kept for 90 days and feedback for a year. After that Lapis deletes them by itself.</p>
+            <p>Crumb Bakery is a public demo. Anyone with the demo sign-in details can see form submissions. Use made-up names and contact details.</p>
+            <p>Lapis automatically deletes pre-orders after 90 days and feedback after a year. A demo reset may remove them sooner.</p>
         </x-block>
     </article>
 </x-layout>

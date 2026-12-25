@@ -20,7 +20,7 @@ $products = $query->get();
 <x-layout title="Products">
     <section class="wrap page">
         <x-block name="title" tag="h1">Products</x-block>
-        <x-block name="lead" tag="p" class="lead">What can be on the counter. The day's selection depends on the oven: if you want something for sure, reserve it ahead.</x-block>
+        <x-block name="lead" tag="p" class="lead">Our selection changes daily. Order ahead to reserve your favourites.</x-block>
         <form class="filters" method="get" action="/products">
             <nav class="chips" aria-label="Category">
                 <a href="/products" :aria-current="$category === null ? 'page' : null">All</a>

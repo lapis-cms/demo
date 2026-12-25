@@ -20,10 +20,10 @@ $sections = [
         ['Text, formatted text, image, link', '/', 'pages/index.php', 'Sign in and click any heading or paragraph. Ctrl+S saves, Ctrl+Shift+S publishes.'],
         ['Global blocks', '/', 'components/x-layout.view.php', 'The "Pre-order" button in the header and the footer note are the same on every page.'],
         ['Repeatable lists', '/#prices', 'pages/index.php (<x-repeat>)', 'The prices and "What we bake": add, reorder, duplicate items.'],
-        ['Drafts and publishing', null, 'toolbar → Drafts', 'A change is only yours first. Publish it page by page or all at once.'],
+        ['Drafts and publishing', null, 'toolbar → Drafts', 'Review your drafts. Publish one page at a time or all at once.'],
         ['History', null, '"History" while editing', 'Restore an earlier version as a draft.'],
         ['Scheduling and preview links', null, 'Drafts → Schedule…, Page → Preview link', 'The link shows the drafts without signing in, for 3 days.'],
-        ['Nothing gets lost', null, 'switch the network off while typing', 'The editor keeps the text and saves it when you are back.'],
+        ['Editing offline', null, 'switch the network off while typing', 'The editor keeps the text and saves it when you are back.'],
         ['On phones too', null, 'open it on a phone, signed in', 'The toolbar and the format bar work on touch screens.'],
     ],
     'Images and media' => [
@@ -32,18 +32,18 @@ $sections = [
         ['Media library', null, 'toolbar → Media library', 'Search, alt text, focus point, "where it is used", replace, PDFs too.'],
     ],
     'Your own data' => [
-        ['A data table (B)', '/products', 'data/products.php', 'Toolbar → Data: a new product, order, search. The table is created by itself.'],
+        ['A data table', '/products', 'data/products.php', 'Open Data in the toolbar. Add a product, move it in the list and search for it. Lapis creates the table automatically.'],
         ['A page per record, with a loader', '/products/rye-loaf', 'pages/products/[slug].php', '#[Get] loader, #[Cached(tables:)], #[Paths] for the sitemap. Missing: 404.'],
         ['Filtering and live search (htmx)', '/products?category=pastry', 'pages/products/index.php', 'Type in the search field: the list updates without reloading the page.'],
         ['Data on the home page', '/', 'pages/index.php ($cms->data(…))', '"On the counter today" follows Settings → Featured category.'],
-        ['A schemaless collection (C)', '/faq', 'data/faq.php (documents: true)', 'A new field needs no migration. FAQPage JSON-LD for search engines. The featured ones are on the home page too.'],
-        ['A Tempest model and migration (A)', '/newsletter', 'app/Models/Subscriber.php, app/Migrations/', 'The migration runs on boot, and the model stores the newsletter subscribers.'],
+        ['A collection without a fixed schema', '/faq', 'data/faq.php (documents: true)', 'A new field needs no migration. FAQPage JSON-LD for search engines. The featured ones are on the home page too.'],
+        ['A Tempest model and migration', '/newsletter', 'app/Models/Subscriber.php, app/Migrations/', 'The migration runs on boot, and the model stores the newsletter subscribers.'],
         ['Demo content', null, './lapis demo:seed', 'The site\'s own console command, from the app/Console folder.'],
     ],
     'Forms and page functions' => [
         ['Form builder', '/#preorder', 'forms/preorder.php', 'Works without JavaScript too. The submissions are in toolbar → Submissions. The campaign page uses it as well.'],
         ['Every field type', '/feedback', 'forms/feedback.php', 'Radio buttons, select, number, date, URL, checkbox, groups.'],
-        ['Your own #[Post] function with validation', '/newsletter', 'pages/newsletter.php', 'Send it empty: 422, a message per field, the typed data stays.'],
+        ['Your own #[Post] function with validation', '/newsletter', 'pages/newsletter.php', 'Leave a required field empty and submit. The page shows an error for each missing value and keeps your other entries (HTTP 422).'],
         ['Rate limit', '/newsletter', '#[Middleware(new RateLimit(…))]', 'The 6th quick submission gets 429.'],
     ],
     'Route files, API, webhook' => [
@@ -79,7 +79,7 @@ $sections = [
     ],
     'Team' => [
         ['Roles', '/_lapis/login', 'editor@example.com / editor-demo-123', 'An editor manages the content. Settings, Users, redirects and the Log are for admins only.'],
-        ['Users', null, 'toolbar → Users (admin)', 'A new account with a password or an e-mail invitation, a role, disabling. The last admin cannot be removed.'],
+        ['Users', null, 'toolbar → Users (admin)', 'Create an account with a password or send an email invitation. You can change roles and disable accounts. You cannot remove the last admin.'],
         ['Log', null, 'toolbar → Log (admin)', 'Who published, changed or deleted what. Filter by type and person.'],
         ['A page for admins only', null, 'new RequireRole(Role::Admin)', 'As middleware for a folder or a page function.'],
         ['From the console', null, './lapis user:create --role=editor, user:role, user:disable', 'Manage users on the server.'],
@@ -95,7 +95,9 @@ $sections = [
 <x-layout title="The Lapis demo">
     <section class="wrap page demo">
         <h1>What can Lapis do?</h1>
-        <p class="lead">Crumb Bakery is made up: every name, address and review is invented. The site is also the demo of Lapis. Every row is a feature: where to see it, which file does it, and what to try. Sign in to edit: <a href="/_lapis/login?redirect=/demo">/_lapis/login</a>. Change anything you like: the demo starts over regularly (the footer says when), and everyone is signed out then.</p>
+        <p class="lead">Crumb Bakery is a fictional bakery. Choose a topic to see what you can try and which files control it.</p>
+        <p><a href="/_lapis/login?redirect=/demo">Sign in to edit the demo</a> with <strong>editor@example.com</strong> and the password <strong>editor-demo-123</strong>.</p>
+        <p>Anyone can use this account. Use made-up details only. When the demo resets, it removes your changes and signs everyone out. Check the footer for the next reset.</p>
         <nav class="chips" aria-label="Topics">
             <a :foreach="array_keys($sections) as $n => $name" :href="'#t' . $n">{{ $name }}</a>
         </nav>
