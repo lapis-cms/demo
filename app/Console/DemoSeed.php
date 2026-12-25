@@ -113,7 +113,11 @@ final readonly class DemoSeed
                 'Feeding a starter at home',
                 '<p>One part starter, one part flour, one part water, once a day. If you bake rarely, one feed a week in the fridge is enough.</p>',
             ],
-            ['guides/storing/freezing-bread', 'How to freeze bread', '<p>Slice the bread and seal the slices in an airtight bag before freezing. Toast the slices straight from the freezer.</p>'],
+            [
+                'guides/storing/freezing-bread',
+                'How to freeze bread',
+                '<p>Slice the bread and seal the slices in an airtight bag before freezing. Toast the slices straight from the freezer.</p>',
+            ],
         ];
 
         foreach ($articles as [$path, $title, $body]) {
